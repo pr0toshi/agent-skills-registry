@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/agent-skills-registry/api/schema.json",
+  "title": "Agent Skills Registry",
+  "description": "Static registry schema for ecosystems, standards, skills, and subskills.",
+  "type": "object",
+  "required": ["meta", "entries"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["name", "description", "version", "updatedAt", "taxonomy"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "version": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "featuredId": { "type": "string" },
+        "taxonomy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["ecosystem", "standard", "skill", "subskill"]
+          }
+        },
+        "api": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "link": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "href": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "skillArtifact": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string" },
+        "summary": { "type": "string" },
+        "command": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string" },
+        "method": { "type": "string" },
+        "url": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "type", "context", "parent", "more", "skills", "sub", "tags"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["ecosystem", "standard", "skill", "subskill"]
+        },
+        "parent": {
+          "type": ["string", "null"]
+        },
+        "summary": { "type": "string" },
+        "context": { "type": "string" },
+        "more": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/link" }
+        },
+        "skills": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skillArtifact" }
+        },
+        "sub": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "api": {
+          "type": "object",
+          "properties": {
+            "endpoints": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/endpoint" }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}
+

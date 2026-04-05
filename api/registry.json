@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "name": "Agent Skills Registry",
+    "description": "A static registry for agent ecosystems, standards, skills, and subskills.",
+    "version": "0.1.0",
+    "updatedAt": "2026-04-05",
+    "featuredId": "scp-agent",
+    "taxonomy": ["ecosystem", "standard", "skill", "subskill"],
+    "api": [
+      {
+        "label": "Registry",
+        "href": "./api/registry.json",
+        "description": "Fetch the full catalog in one request."
+      },
+      {
+        "label": "Schema",
+        "href": "./api/schema.json",
+        "description": "Validate registry shape and required fields."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "ethereum",
+      "name": "Ethereum",
+      "type": "ecosystem",
+      "parent": null,
+      "summary": "Top-level bucket for EVM chains, wallets, contracts, settlement, and agent execution.",
+      "context": "Use Ethereum as the root ecosystem for skills that depend on EVM signing, RPC access, wallets, token rails, L2 deployment, and on-chain settlement. It is the parent node for payment standards like x402 and execution standards like contract deployment.",
+      "more": [
+        {
+          "label": "Ethereum developer docs",
+          "href": "https://ethereum.org/en/developers/docs/",
+          "description": "Core concepts for EVM execution, RPC, and contract interaction."
+        },
+        {
+          "label": "Base docs",
+          "href": "https://docs.base.org/",
+          "description": "Relevant when you want cheap, fast agent execution on an Ethereum L2."
+        }
+      ],
+      "skills": [
+        {
+          "name": "network-routing",
+          "kind": "reference",
+          "summary": "Use this node to group standards and executable skills by chain-aware context.",
+          "source": "manual registry seed"
+        }
+      ],
+      "sub": ["x402", "contract-ops"],
+      "tags": ["evm", "chains", "wallets", "base", "contracts"]
+    },
+    {
+      "id": "developer-tools",
+      "name": "Developer Tools",
+      "type": "ecosystem",
+      "parent": null,
+      "summary": "Meta ecosystem for repo ops, app delivery, CI, and toolchain-facing agent skills.",
+      "context": "Use this ecosystem when the agent needs to operate development infrastructure instead of executing on-chain. GitHub, package publishing, CI, issue triage, and release automation all fit here.",
+      "more": [
+        {
+          "label": "GitHub Docs",
+          "href": "https://docs.github.com/",
+          "description": "Reference for repos, apps, automation, and security policies."
+        }
+      ],
+      "skills": [
+        {
+          "name": "ops-routing",
+          "kind": "reference",
+          "summary": "Groups repo and automation standards for non-chain agent work.",
+          "source": "manual registry seed"
+        }
+      ],
+      "sub": ["github-apps"],
+      "tags": ["github", "automation", "repos", "devops"]
+    },
+    {
+      "id": "x402",
+      "name": "x402",
+      "type": "standard",
+      "parent": "ethereum",
+      "summary": "HTTP payment negotiation and state-channel payment standard for the agentic web.",
+      "context": "Use x402 when an agent needs to discover paid API offers over HTTP 402, compare payment routes, open or fund channels, and then submit a paid request. This node defines the protocol layer between ecosystem context and executable payment skills.",
+      "more": [
+        {
+          "label": "x402 spec",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/docs/X402S_SPEC_V2.md",
+          "description": "The main protocol document for x402 and SCP components."
+        },
+        {
+          "label": "SCP protocol reference",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/skill/references/protocol.md",
+          "description": "Practical payment flow, 402 response format, and routing rules."
+        }
+      ],
+      "skills": [
+        {
+          "name": "describe-offers",
+          "kind": "script",
+          "summary": "Inspect a paid endpoint and compare offers before paying.",
+          "command": "node x402s/skill/scripts/describe-offers.js <url>",
+          "source": "x402s/skill/scripts/describe-offers.js"
+        },
+        {
+          "name": "protocol-lookup",
+          "kind": "reference",
+          "summary": "Read the canonical protocol description before implementing a new route.",
+          "source": "x402s/docs/X402S_SPEC_V2.md"
+        }
+      ],
+      "sub": ["scp-agent"],
+      "tags": ["402", "micropayments", "statechannels", "api-payments", "base"]
+    },
+    {
+      "id": "contract-ops",
+      "name": "Contract Ops",
+      "type": "standard",
+      "parent": "ethereum",
+      "summary": "Deployment and operational standard for EVM contracts across supported chains.",
+      "context": "Use this node when the agent needs deterministic contract deployment, chain-specific execution, deployment verification, or chain-aware environment setup. It captures the operational standard around contract shipping rather than the protocol logic itself.",
+      "more": [
+        {
+          "label": "x402 deploy script",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/scripts/deploy.js",
+          "description": "CREATE2 deployment flow used by the SCP stack."
+        },
+        {
+          "label": "x402 README deploy commands",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/README.md",
+          "description": "Convenience scripts for Base and Sepolia deployment."
+        }
+      ],
+      "skills": [
+        {
+          "name": "predict-address",
+          "kind": "script",
+          "summary": "Compute deterministic deployment targets before broadcasting.",
+          "command": "node x402s/scripts/predict.js",
+          "source": "x402s/scripts/predict.js"
+        }
+      ],
+      "sub": ["deploy-contracts"],
+      "tags": ["deployment", "create2", "hardhat", "evm", "ops"]
+    },
+    {
+      "id": "github-apps",
+      "name": "GitHub Apps",
+      "type": "standard",
+      "parent": "developer-tools",
+      "summary": "Repo-facing automation standard for GitHub-native agent workflows.",
+      "context": "Use this node when the agent needs a reusable standard for GitHub repos, app-level automation, CLI operations, token-scoped tasks, or remote repo provisioning. It separates GitHub platform conventions from any single executable repo skill.",
+      "more": [
+        {
+          "label": "GitHub Apps docs",
+          "href": "https://docs.github.com/en/apps",
+          "description": "Platform model for GitHub-native automation."
+        },
+        {
+          "label": "GitHub CLI repo create",
+          "href": "https://cli.github.com/manual/gh_repo_create",
+          "description": "Reference for creating and pushing a repository from the CLI."
+        }
+      ],
+      "skills": [
+        {
+          "name": "repo-create-command",
+          "kind": "command",
+          "summary": "Minimal repo creation entrypoint through GitHub CLI.",
+          "command": "gh repo create <owner>/<repo> --public --source . --remote origin --push",
+          "source": "gh repo create"
+        }
+      ],
+      "sub": ["repo-automation"],
+      "tags": ["github", "cli", "automation", "repos", "api"]
+    },
+    {
+      "id": "scp-agent",
+      "name": "SCP Agent",
+      "type": "skill",
+      "parent": "x402",
+      "summary": "Full skill for discovering, pricing, funding, and paying x402 endpoints.",
+      "context": "Use SCP Agent when the agent must execute the full x402 State Channel Protocol stack: discover HTTP 402 offers, score routing options, manage channels, sign state, submit tickets, and call paid APIs. This is the main executable skill under the x402 standard.",
+      "more": [
+        {
+          "label": "SCP skill file",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/skill/SKILL.md",
+          "description": "Skill instructions and routing rules."
+        },
+        {
+          "label": "Browser SCP agent",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/docs/scp-agent/index.html",
+          "description": "Existing browser-facing SCP agent interface in this workspace."
+        }
+      ],
+      "skills": [
+        {
+          "name": "describe-offers",
+          "kind": "script",
+          "summary": "Compare 402 offers with readiness and cost scoring.",
+          "command": "node x402s/skill/scripts/describe-offers.js <url>",
+          "source": "x402s/skill/scripts/describe-offers.js"
+        },
+        {
+          "name": "pay-shortcut",
+          "kind": "command",
+          "summary": "Pay a 402 URL through the standard CLI.",
+          "command": "npx scp pay <url>",
+          "source": "x402s/skill/SKILL.md"
+        },
+        {
+          "name": "channel-open",
+          "kind": "command",
+          "summary": "Open and fund a channel directly.",
+          "command": "npx scp open <0xAddr> <network> <asset> <amount>",
+          "source": "x402s/skill/SKILL.md"
+        }
+      ],
+      "sub": ["scp-light", "auto-402-hub-pay"],
+      "tags": ["x402", "scp", "payments", "402", "statechannels", "agents"],
+      "api": {
+        "endpoints": [
+          {
+            "label": "Offer discovery example",
+            "method": "GET",
+            "url": "https://pogchamp.tv/chat/chat",
+            "description": "Returns HTTP 402 offers before payment is attached."
+          },
+          {
+            "label": "Base hub issue endpoint",
+            "method": "POST",
+            "url": "https://pogchamp.tv/hub/base/v1/tickets/issue",
+            "description": "Ticket issuance path for a hub-routed payment."
+          },
+          {
+            "label": "Paid chat example",
+            "method": "POST",
+            "url": "https://pogchamp.tv/chat/chat",
+            "description": "Representative x402 payee endpoint used in the demo stack."
+          }
+        ]
+      }
+    },
+    {
+      "id": "deploy-contracts",
+      "name": "Deploy Contracts",
+      "type": "skill",
+      "parent": "contract-ops",
+      "summary": "Skill for chain-targeted deployment of the X402StateChannel contract stack.",
+      "context": "Use Deploy Contracts when the agent needs to take a deployment target, predict or verify the deterministic address, run the Hardhat deployment, and inspect the result on a specific chain. This skill turns the operational contract standard into executable commands.",
+      "more": [
+        {
+          "label": "Deploy script",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/scripts/deploy.js",
+          "description": "CREATE2 deployment script for the shared contract."
+        },
+        {
+          "label": "Package scripts",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/package.json",
+          "description": "Convenience wrappers for Base and Sepolia deployment."
+        }
+      ],
+      "skills": [
+        {
+          "name": "deploy-base",
+          "kind": "command",
+          "summary": "Deploy the contract stack to Base.",
+          "command": "cd x402s && npm run scp:deploy:base",
+          "source": "x402s/package.json"
+        },
+        {
+          "name": "deploy-sepolia",
+          "kind": "command",
+          "summary": "Deploy the contract stack to Sepolia.",
+          "command": "cd x402s && npm run scp:deploy:sepolia",
+          "source": "x402s/package.json"
+        },
+        {
+          "name": "predict-create2",
+          "kind": "script",
+          "summary": "Preview the deterministic address before deploying.",
+          "command": "node x402s/scripts/predict.js",
+          "source": "x402s/scripts/predict.js"
+        }
+      ],
+      "sub": ["base-deploy"],
+      "tags": ["deployment", "base", "sepolia", "hardhat", "create2"]
+    },
+    {
+      "id": "repo-automation",
+      "name": "Repo Automation",
+      "type": "skill",
+      "parent": "github-apps",
+      "summary": "Skill for creating, wiring, and pushing GitHub repos from an agent runtime.",
+      "context": "Use Repo Automation when the agent must create a GitHub repository, attach a remote, push a local folder, or drive a repo-oriented workflow entirely from the CLI. This is the executable skill layer for GitHub platform tasks.",
+      "more": [
+        {
+          "label": "GitHub CLI manual",
+          "href": "https://cli.github.com/manual/",
+          "description": "General command reference for `gh` workflows."
+        }
+      ],
+      "skills": [
+        {
+          "name": "repo-create",
+          "kind": "command",
+          "summary": "Create a new repository from the current directory and push it.",
+          "command": "gh repo create <owner>/<repo> --public --source . --remote origin --push",
+          "source": "gh repo create"
+        },
+        {
+          "name": "repo-view",
+          "kind": "command",
+          "summary": "Inspect repo metadata after creation.",
+          "command": "gh repo view <owner>/<repo> --web",
+          "source": "gh repo view"
+        }
+      ],
+      "sub": ["create-gh-repo"],
+      "tags": ["github", "cli", "repos", "automation", "publishing"]
+    },
+    {
+      "id": "scp-light",
+      "name": "SCP Light",
+      "type": "subskill",
+      "parent": "scp-agent",
+      "summary": "Single-command x402 flow that auto-selects offers, funds, and pays.",
+      "context": "Use SCP Light when you want the shortest path from a paid URL to a completed payment. It discovers offers, chooses the best route, checks channel state, funds if necessary, and submits the paid request without requiring manual step-by-step channel management.",
+      "more": [
+        {
+          "label": "SCP Light skill",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/skill/scp-light/SKILL.md",
+          "description": "Compact skill definition for one-step SCP payment."
+        }
+      ],
+      "skills": [
+        {
+          "name": "auto-pay",
+          "kind": "script",
+          "summary": "One-step payment flow for x402 URLs.",
+          "command": "node x402s/skill/scp-light/scripts/auto_402_hub_pay.js <url>",
+          "source": "x402s/skill/scp-light/scripts/auto_402_hub_pay.js"
+        }
+      ],
+      "sub": [],
+      "tags": ["x402", "autopay", "scp", "hub", "payments"]
+    },
+    {
+      "id": "auto-402-hub-pay",
+      "name": "Auto 402 Hub Pay",
+      "type": "subskill",
+      "parent": "scp-agent",
+      "summary": "Reusable autopay subskill that routes through a hub and tops up channels automatically.",
+      "context": "Use this subskill when the user says to pay a specific 402-protected URL and you want the hub-routed SCP flow to manage offer selection, channel funding, and payment submission in one command. It is a more targeted subskill than SCP Light and maps directly to a concrete script package.",
+      "more": [
+        {
+          "label": "Standalone skill",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/skills/auto-402-hub-pay/SKILL.md",
+          "description": "Dedicated skill package for auto-paying 402 URLs."
+        }
+      ],
+      "skills": [
+        {
+          "name": "hub-auto-pay",
+          "kind": "script",
+          "summary": "Standalone hub-routed autopay script.",
+          "command": "node skills/auto-402-hub-pay/scripts/auto_402_hub_pay.js <url>",
+          "source": "skills/auto-402-hub-pay/scripts/auto_402_hub_pay.js"
+        }
+      ],
+      "sub": [],
+      "tags": ["402", "hub", "autopay", "cli", "statechannels"]
+    },
+    {
+      "id": "base-deploy",
+      "name": "Base Deploy",
+      "type": "subskill",
+      "parent": "deploy-contracts",
+      "summary": "Subskill for deploying the contract stack specifically to Base.",
+      "context": "Use Base Deploy when the target chain is Base and the agent should apply the cheapest production-focused deployment path. This subskill narrows deployment context down to a specific network and command path so the agent does not have to infer the target from a broader deployment skill.",
+      "more": [
+        {
+          "label": "Base deployment command",
+          "href": "https://github.com/ScryProtocol/Contracts/blob/main/x402s/package.json",
+          "description": "Package-level command entry for Base deployment."
+        }
+      ],
+      "skills": [
+        {
+          "name": "run-base-deploy",
+          "kind": "command",
+          "summary": "Execute the Base deployment flow through the workspace package.",
+          "command": "cd x402s && npm run scp:deploy:base",
+          "source": "x402s/package.json"
+        }
+      ],
+      "sub": [],
+      "tags": ["base", "deployment", "hardhat", "evm"]
+    },
+    {
+      "id": "create-gh-repo",
+      "name": "Create GitHub Repo",
+      "type": "subskill",
+      "parent": "repo-automation",
+      "summary": "Narrow subskill for creating a GitHub repo from a prepared local directory.",
+      "context": "Use this subskill when the agent already has a folder ready and only needs to create the GitHub repository, set the remote, and push the initial branch. This is the final leaf action under repo automation rather than the whole GitHub workflow layer.",
+      "more": [
+        {
+          "label": "GitHub CLI repo create",
+          "href": "https://cli.github.com/manual/gh_repo_create",
+          "description": "Flags and examples for provisioning a repository directly from CLI."
+        }
+      ],
+      "skills": [
+        {
+          "name": "gh-repo-create",
+          "kind": "command",
+          "summary": "Create and push a repo from the current directory.",
+          "command": "gh repo create <owner>/<repo> --public --source . --remote origin --push",
+          "source": "gh repo create"
+        }
+      ],
+      "sub": [],
+      "tags": ["github", "repo", "publishing", "cli"]
+    }
+  ]
+}
