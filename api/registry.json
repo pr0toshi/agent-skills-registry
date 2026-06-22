@@ -3,7 +3,7 @@
     "name": "Agent Skills Registry",
     "description": "A static registry for agent ecosystems, standards, skills, and subskills.",
     "version": "0.1.0",
-    "updatedAt": "2026-04-05",
+    "updatedAt": "2026-06-22",
     "featuredId": "scp-agent",
     "taxonomy": ["ecosystem", "standard", "skill", "subskill"],
     "api": [
@@ -422,6 +422,109 @@
       ],
       "sub": [],
       "tags": ["github", "repo", "publishing", "cli"]
+    },
+    {
+      "id": "social-platforms",
+      "name": "Social Platforms",
+      "type": "ecosystem",
+      "parent": null,
+      "summary": "Top-level bucket for social network automation, public signal monitoring, publishing, and community workflows.",
+      "context": "Use Social Platforms as the root ecosystem when agents need to search public social content, monitor accounts, draft or publish posts, and route approval-gated social actions through a native runtime integration.",
+      "more": [
+        {
+          "label": "Hermes Tweet source",
+          "href": "https://github.com/Xquik-dev/hermes-tweet",
+          "description": "Native Hermes Agent plugin for X/Twitter automation workflows."
+        }
+      ],
+      "skills": [
+        {
+          "name": "social-routing",
+          "kind": "reference",
+          "summary": "Groups social network standards and executable skills for agent workflows.",
+          "source": "manual registry seed"
+        }
+      ],
+      "sub": ["x-twitter"],
+      "tags": ["social", "monitoring", "publishing", "agents", "communities"]
+    },
+    {
+      "id": "x-twitter",
+      "name": "X/Twitter",
+      "type": "standard",
+      "parent": "social-platforms",
+      "summary": "Social platform standard for X/Twitter search, account context, monitoring, and controlled publishing.",
+      "context": "Use X/Twitter when an agent workflow needs current social signal, account timelines, trends, public conversation context, or explicit operator-approved social actions. This standard separates social-network intent from any single plugin implementation.",
+      "more": [
+        {
+          "label": "X developer documentation",
+          "href": "https://developer.x.com/en/docs",
+          "description": "Platform reference for X data and publishing concepts."
+        },
+        {
+          "label": "Hermes Tweet README",
+          "href": "https://github.com/Xquik-dev/hermes-tweet#readme",
+          "description": "Hermes Agent plugin documentation for X/Twitter workflows."
+        }
+      ],
+      "skills": [
+        {
+          "name": "x-signal-routing",
+          "kind": "reference",
+          "summary": "Groups X/Twitter read, monitoring, and publishing skills for agent use.",
+          "source": "manual registry seed"
+        }
+      ],
+      "sub": ["hermes-tweet"],
+      "tags": ["x", "twitter", "social", "trends", "publishing"]
+    },
+    {
+      "id": "hermes-tweet",
+      "name": "Hermes Tweet",
+      "type": "skill",
+      "parent": "x-twitter",
+      "summary": "Native Hermes Agent plugin for X/Twitter search, reads, monitoring, and approval-gated social actions.",
+      "context": "Use Hermes Tweet when a Hermes Agent workflow needs X/Twitter search, account reads, trend and social monitoring, webhook-aware workflows, or explicitly enabled posting and account actions. It ships as a PyPI package and source repository with Hermes plugin metadata, a least-privilege read/action split, and disabled-by-default action tools.",
+      "more": [
+        {
+          "label": "Hermes Tweet source",
+          "href": "https://github.com/Xquik-dev/hermes-tweet",
+          "description": "Source repository with plugin metadata, bundled skill guidance, tests, and release assets."
+        },
+        {
+          "label": "PyPI package",
+          "href": "https://pypi.org/project/hermes-tweet/",
+          "description": "Published Python package for Hermes Agent environments."
+        },
+        {
+          "label": "Install guide",
+          "href": "https://github.com/Xquik-dev/hermes-tweet#install",
+          "description": "Recommended Hermes Agent install and enable commands."
+        }
+      ],
+      "skills": [
+        {
+          "name": "hermes-plugin-install",
+          "kind": "command",
+          "summary": "Install and enable Hermes Tweet in Hermes Agent.",
+          "command": "hermes plugins install Xquik-dev/hermes-tweet --enable",
+          "source": "https://github.com/Xquik-dev/hermes-tweet#install"
+        },
+        {
+          "name": "source-package",
+          "kind": "reference",
+          "summary": "Review source-native plugin metadata and bundled Hermes skill guidance.",
+          "source": "https://github.com/Xquik-dev/hermes-tweet"
+        },
+        {
+          "name": "pypi-package",
+          "kind": "reference",
+          "summary": "Review package metadata for Python-based Hermes Agent installs.",
+          "source": "https://pypi.org/project/hermes-tweet/"
+        }
+      ],
+      "sub": [],
+      "tags": ["hermes-agent", "x", "twitter", "social", "monitoring", "plugin"]
     }
   ]
 }
